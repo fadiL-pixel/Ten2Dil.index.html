@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>index.html• Media Ajar Peluang 2 Percobaan</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- MathJax untuk rendering rumus matematika -->
+  <script>MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };</script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+  <!-- Canvas Latar Belakang Interaktif -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Navbar Glass -->
+  <nav class="navbar">
+    <div class="logo">
+      <span class="logo-icon">◈</span>Ten2DilMath</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#beranda">Beranda</a></li>
+      <li><a href="#materi">Materi & Ruang Sampel</a></li>
+      <li><a href="#lab">Lab 2 Percobaan</a></li>
+      <li><a href="#kuis">Latihan Soal</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="beranda" class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content reveal-up">
+      <div class="pill-badge">✨ Matematika Kelas XII SMA • Fokus 2 Percobaan</div>
+      <h1>Eksplorasi <span class="gradient-text">Ruang Sampel & Peluang</span></h1>
+      <p>Visualisasi interaktif 2 Dadu Kubus, 2 Koin Logam, dan 2 Kartu Bridge untuk mempermudah pemahaman soal-soal peluang di sekolah.</p>
+      <div class="hero-btns">
+        <a href="#lab" class="btn-glow">Mulai Simulasi 3D 🚀</a>
+        <a href="#materi" class="btn-glass">Ringkasan Rumus</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Materi Section -->
+  <section id="materi" class="section">
+    <div class="section-header reveal-up">
+      <h2>Konsep Inti & Ruang Sampel ($n(S)$)</h2>
+      <p>Klik pada setiap kartu untuk melihat rumus dan titik sampel khusus 2 kali percobaan.</p>
+    </div>
+
+    <div class="cards-grid">
+      <!-- Materi 1: Kaidah Pencacahan & Permutasi Kombinasi -->
+      <div class="tilt-card reveal-up" onclick="toggleMateri(this)">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-num">01</span>
+            <span class="card-emoji">🧮</span>
+          </div>
+          <h3>Permutasi & Kombinasi</h3>
+          <p>Menentukan banyaknya susunan atau pengambilan objek dengan atau tanpa memperhatikan urutan.</p>
+          <div class="card-expand">
+            <div class="formula-pill">
+              <strong>Permutasi:</strong> $P(n,r) = \frac{n!}{(n-r)!}$<br>
+              <strong>Kombinasi:</strong> $C(n,r) = \frac{n!}{r!(n-r)!}$
+            </div>
+            <p class="mini-case">💡 Pengambilan 2 kartu sekaligus dari 52 kartu memakai kombinasi: $C(52,2) = 1.326$ cara.</p>
+          </div>
+          <div class="card-footer">Klik untuk detail <span>+</span></div>
+        </div>
+      </div>
+
+      <!-- Materi 2: Ruang Sampel 2 Dadu -->
+      <div class="tilt-card reveal-up" onclick="toggleMateri(this)">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-num">02</span>
+            <span class="card-emoji">🎲</span>
+          </div>
+          <h3>Percobaan 2 Dadu</h3>
+          <p>Pelemparan 2 buah dadu bersisi 6 secara bersamaan atau 1 dadu dilempar 2 kali.</p>
+          <div class="card-expand">
+            <div class="formula-pill">
+              <strong>Total Ruang Sampel:</strong><br>
+              $n(S) = 6 \times 6 = 36$ titik sampel<br>
+              <strong>Peluang Kejadian:</strong> $P(A) = \frac{n(A)}{36}$
+            </div>
+            <p class="mini-case">💡 Sering ditanyakan: peluang jumlah mata dadu tertentu (misal jumlah 7 ada 6 pasangan $\rightarrow \frac{6}{36}$).</p>
+          </div>
+          <div class="card-footer">Klik untuk detail <span>+</span></div>
+        </div>
+      </div>
+
+      <!-- Materi 3: Ruang Sampel 2 Koin -->
+      <div class="tilt-card reveal-up" onclick="toggleMateri(this)">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-num">03</span>
+            <span class="card-emoji">🪙</span>
+          </div>
+          <h3>Percobaan 2 Koin</h3>
+          <p>Pelemparan 2 koin uang logam (sisi Angka & Gambar) secara bersamaan atau 2 kali berurutan.</p>
+          <div class="card-expand">
+            <div class="formula-pill">
+              <strong>Ruang Sampel ($n(S) = 2^2 = 4$):</strong><br>
+              $S = \{(A,A), (A,G), (G,A), (G,G)\}$
+            </div>
+            <p class="mini-case">💡 Peluang muncul 1 Angka 1 Gambar adalah $\{(A,G), (G,A)\} \rightarrow \frac{2}{4} = \frac{1}{2}$.</p>
+          </div>
+          <div class="card-footer">Klik untuk detail <span>+</span></div>
+        </div>
+      </div>
+
+      <!-- Materi 4: Kartu Bridge -->
+      <div class="tilt-card reveal-up" onclick="toggleMateri(this)">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-num">04</span>
+            <span class="card-emoji">🃏</span>
+          </div>
+          <h3>Dek Kartu Bridge</h3>
+          <p>Satu set kartu bridge terdiri dari 52 kartu (tanpa Joker) yang terbagi menjadi 4 jenis (suit).</p>
+          <div class="card-expand">
+            <div class="formula-pill">
+              <strong>26 Merah:</strong> 13 Hati (♥) & 13 Wajik (♦)<br>
+              <strong>26 Hitam:</strong> 13 Sekop (♠) & 13 Keriting (♣)<br>
+              <strong>Kartu Khusus:</strong> 4 As, 12 Kartu Gambar (J, Q, K)
+            </div>
+          </div>
+          <div class="card-footer">Klik untuk detail <span>+</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lab Simulasi 2 Percobaan -->
+  <section id="lab" class="section">
+    <div class="section-header reveal-up">
+      <h2>Lab Visualisasi 2 Kali Percobaan</h2>
+      <p>Pilih media percobaan di bawah untuk melihat animasi 3D dan analisis ruang sampelnya secara langsung.</p>
+    </div>
+
+    <div class="lab-wrapper reveal-up">
+      <div class="lab-nav">
+        <button class="lab-tab active" onclick="openLab('dadu', this)">🎲 2 Dadu Kubus</button>
+        <button class="lab-tab" onclick="openLab('koin', this)">🪙 2 Koin Logam</button>
+        <button class="lab-tab" onclick="openLab('kartu', this)">🃏 2 Kartu Bridge</button>
+        <button class="lab-tab" onclick="openLab('kalkulator', this)">🧮 Kalkulator P & C</button>
+      </div>
+
+      <!-- LAB 1: 2 DADU KUBUS 3D -->
+      <div id="lab-dadu" class="lab-panel active">
+        <div class="split-2">
+          <div class="stage-box">
+            <div class="dual-cubes">
+              <!-- Dadu 1 -->
+              <div class="cube-wrap">
+                <span class="cube-label">Dadu 1</span>
+                <div class="cube" id="cube1">
+                  <div class="cube-face front"><span class="dot"></span></div>
+                  <div class="cube-face back"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                  <div class="cube-face right"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                  <div class="cube-face left"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                  <div class="cube-face top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                  <div class="cube-face bottom"><span class="dot"></span><span class="dot"></span></div>
+                </div>
+              </div>
+              <!-- Dadu 2 -->
+              <div class="cube-wrap">
+                <span class="cube-label">Dadu 2</span>
+                <div class="cube" id="cube2">
+                  <div class="cube-face front"><span class="dot"></span></div>
+                  <div class="cube-face back"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                  <div class="cube-face right"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                  <div class="cube-face left"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                  <div class="cube-face top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                  <div class="cube-face bottom"><span class="dot"></span><span class="dot"></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="result-banner" id="dadu-info">
+              Klik tombol untuk melempar 2 dadu bersamaan!
+            </div>
+            <button class="btn-glow" onclick="lemparDuaDadu()">Lempar 2 Dadu 🎲</button>
+          </div>
+
+          <div class="sample-space-box">
+            <h4>Peta Ruang Sampel 2 Dadu ($n(S) = 36$)</h4>
+            <p class="sub-note">Kotak yang menyala menunjukkan titik sampel hasil lemparan dan pasangan lain yang memiliki <strong>jumlah mata dadu sama</strong>.</p>
+            <div class="dice-matrix" id="dice-matrix"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: 2 KOIN LOGAM 3D -->
+      <div id="lab-koin" class="lab-panel">
+        <div class="split-2">
+          <div class="stage-box">
+            <div class="dual-coins">
+              <div class="coin-wrap">
+                <span class="cube-label">Koin 1</span>
+                <div class="coin" id="coin1">
+                  <div class="coin-face coin-front">A</div>
+                  <div class="coin-face coin-back">G</div>
+                </div>
+              </div>
+              <div class="coin-wrap">
+                <span class="cube-label">Koin 2</span>
+                <div class="coin" id="coin2">
+                  <div class="coin-face coin-front">A</div>
+                  <div class="coin-face coin-back">G</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="result-banner" id="koin-info">
+              A = Angka, G = Gambar. Klik untuk melempar 2 koin!
+            </div>
+            <button class="btn-glow" onclick="lemparDuaKoin()">Lempar 2 Koin 🪙</button>
+          </div>
+
+          <div class="sample-space-box">
+            <h4>Ruang Sampel 2 Koin ($n(S) = 4$)</h4>
+            <p class="sub-note">Setiap pelemparan 2 koin hanya memiliki 4 kemungkinan hasil:</p>
+            <div class="coin-grid" id="coin-grid">
+              <div class="coin-cell" id="cell-AA">
+                <strong>(A, A)</strong>
+                <span>Keduanya Angka • $P = \frac{1}{4}$</span>
+              </div>
+              <div class="coin-cell" id="cell-AG">
+                <strong>(A, G)</strong>
+                <span>1 Angka, 1 Gambar • $P = \frac{1}{4}$</span>
+              </div>
+              <div class="coin-cell" id="cell-GA">
+                <strong>(G, A)</strong>
+                <span>1 Gambar, 1 Angka • $P = \frac{1}{4}$</span>
+              </div>
+              <div class="coin-cell" id="cell-GG">
+                <strong>(G, G)</strong>
+                <span>Keduanya Gambar • $P = \frac{1}{4}$</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 3: 2 KARTU BRIDGE -->
+      <div id="lab-kartu" class="lab-panel">
+        <div class="split-2">
+          <div class="stage-box">
+            <div class="dual-cards">
+              <!-- Kartu 1 -->
+              <div class="card-3d-wrap">
+                <span class="cube-label">Pengambilan 1</span>
+                <div class="playing-card" id="pcard1">
+                  <div class="pcard-inner">
+                    <div class="pcard-back">◈</div>
+                    <div class="pcard-front" id="pcard1-front">
+                      <span class="card-corner top-left">A♠</span>
+                      <span class="card-center">♠</span>
+                      <span class="card-corner bot-right">A♠</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Kartu 2 -->
+              <div class="card-3d-wrap">
+                <span class="cube-label">Pengambilan 2</span>
+                <div class="playing-card" id="pcard2">
+                  <div class="pcard-inner">
+                    <div class="pcard-back">◈</div>
+                    <div class="pcard-front" id="pcard2-front">
+                      <span class="card-corner top-left">K♥</span>
+                      <span class="card-center">♥</span>
+                      <span class="card-corner bot-right">K♥</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="result-banner" id="kartu-info">
+              Ambil 2 kartu dari 52 dek Bridge (tanpa pengembalian).
+            </div>
+            <button class="btn-glow" onclick="ambilDuaKartu()">Ambil 2 Kartu Acak 🃏</button>
+          </div>
+
+          <div class="sample-space-box">
+            <h4>Analisis Pengambilan 2 Kartu Bridge</h4>
+            <p class="sub-note">Pengambilan 2 kartu sekaligus atau berturut-turut tanpa pengembalian:</p>
+            <div class="card-stats-list">
+              <div class="stat-box">
+                <span>Total Ruang Sampel Kombinasi</span>
+                <strong>$C(52, 2) = 1.326$ pasang</strong>
+              </div>
+              <div class="stat-box">
+                <span>Status Kartu Terambil</span>
+                <strong id="kartu-analisis">Belum ada kartu diambil</strong>
+              </div>
+              <div class="stat-box">
+                <span>Peluang Terambilnya Kejadian Ini</span>
+                <strong id="kartu-peluang">-</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 4: KALKULATOR PERMUTASI & KOMBINASI -->
+      <div id="lab-kalkulator" class="lab-panel">
+        <div class="calc-wrapper">
+          <h3>Kalkulator Permutasi & Kombinasi</h3>
+          <div class="calc-inputs">
+            <div class="field">
+              <label>Total Unsur ($n$)</label>
+              <input type="number" id="val-n" value="52" min="1" max="60">
+            </div>
+            <div class="field">
+              <label>Percobaan / Diambil ($r$)</label>
+              <input type="number" id="val-r" value="2" min="0" max="60">
+            </div>
+          </div>
+          <button class="btn-glow" onclick="prosesHitung()">Hitung Hasil</button>
+          
+          <div class="calc-output-grid">
+            <div class="out-card">
+              <span class="tag">Urutan Diperhatikan</span>
+              <h4>Permutasi $P(n,r)$</h4>
+              <div class="big-num" id="out-perm">2.652</div>
+              <p class="step-text" id="step-perm">52! / (52 - 2)! = 2.652 susunan</p>
+            </div>
+            <div class="out-card">
+              <span class="tag">Urutan Diabaikan</span>
+              <h4>Kombinasi $C(n,r)$</h4>
+              <div class="big-num" id="out-comb">1.326</div>
+              <p class="step-text" id="step-comb">52! / (2! × 50!) = 1.326 pasangan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kuis Section -->
+  <section id="kuis" class="section">
+    <div class="section-header reveal-up">
+      <h2>Latihan Soal Peluang (2 Percobaan)</h2>
+      <p>Uji pemahamanmu pada soal-soal Dadu, Koin, dan Kartu Bridge.</p>
+    </div>
+
+    <div class="quiz-box reveal-up" id="quiz-box">
+      <div class="quiz-top">
+        <span id="q-progress">Soal 1 / 4</span>
+        <span class="score-pill">Skor: <strong id="q-score">0</strong></span>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="q-bar"></div></div>
+      
+      <h3 id="q-title">Memuat pertanyaan...</h3>
+      <div class="q-options" id="q-options"></div>
+      <div class="q-explain hidden" id="q-explain"></div>
+      <button class="btn-glow hidden" id="q-next" onclick="lanjutSoal()">Soal Berikutnya ➔</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>ProbabilityVerse 12 • Media Ajar Interaktif Peluang SMA</p>
+  </footer>
+
+  <!-- Canvas Confetti -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
